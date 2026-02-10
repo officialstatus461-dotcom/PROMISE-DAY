@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Bhumii | Verification</title>
+    <style>
+        :root {
+            --primary-pink: #ff758c;
+            --deep-navy: #0f0c29;
+            --text-glow: #ffb6c1;
+            --accent-cyan: #00f2fe;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background: #0f0c29;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: white;
+            overflow: hidden;
+        }
+
+        /* --- SCREEN SYSTEM --- */
+        .screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease-in-out;
+            z-index: 10;
+            text-align: center;
+        }
+
+        .active-screen { display: flex; opacity: 1; }
+
+        /* --- STAGE 1: RESTORED TYPEWRITER --- */
+        .typewriter h2 {
+            overflow: hidden;
+            border-right: .15em solid var(--primary-pink);
+            white-space: nowrap;
+            margin: 0 auto;
+            letter-spacing: .15em;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+            font-family: 'Courier New', monospace;
+            font-size: 1.2rem;
+        }
+
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+        @keyframes blink-caret { from, to { border-color: transparent } 50% { border-color: var(--primary-pink); } }
+
+        /* --- STAGE 2: SCANNER --- */
+        .scanner-container {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            border: 3px solid var(--accent-cyan);
+            border-radius: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.2);
+        }
+        .scan-line {
+            position: absolute;
+            width: 100%;
+            height: 4px;
+            background: var(--accent-cyan);
+            top: 0;
+            box-shadow: 0 0 15px var(--accent-cyan);
+            display: none;
+            animation: scanAnim 2s infinite linear;
+        }
+        @keyframes scanAnim { 0% { top: 0; } 100% { top: 100%; } }
+
+        /* --- STAGE 3: CAPTCHA --- */
+        .option-btn {
+            display: block;
+            width: 250px;
+            padding: 12px;
+            margin: 10px auto;
+            background: transparent;
+            border: 1px solid white;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .option-btn:hover { background: var(--primary-pink); border-color: var(--primary-pink); }
+
+        /* --- STAGE 4: LOADING --- */
+        .progress-container { width: 250px; height: 10px; background: #222; border-radius: 10px; margin: 20px 0; }
+        #progress-bar { width: 0%; height: 100%; background: var(--primary-pink); border-radius: 10px; box-shadow: 0 0 10px var(--primary-pink); }
+
+        /* --- STAGE 5: FINALE (GLOW RESTORED) --- */
+        #main-content { background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e); overflow-y: auto; }
+        .container { padding: 20px; max-width: 500px; width: 90%; z-index: 2; }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--primary-pink);
+            text-shadow: 0 0 15px rgba(255, 117, 140, 0.7); /* Restored Glow */
+        }
+
+        .promise-box {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.4s;
+        }
+        .promise-box:hover { border-color: var(--primary-pink); transform: translateY(-3px); }
+        .promise-content { max-height: 0; overflow: hidden; transition: max-height 0.5s ease; font-style: italic; color: #ddd; }
+        .active-box .promise-content { max-height: 200px; margin-top: 15px; }
+
+        .btn-main {
+            margin-top: 30px;
+            padding: 12px 30px;
+            background: transparent;
+            border: 2px solid var(--primary-pink);
+            color: var(--primary-pink);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards 3.5s;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .stars { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+        .heart { display: inline-block; animation: beat 1s infinite alternate; }
+        @keyframes beat { to { transform: scale(1.3); } }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="bgm.mp3" type="audio/mpeg">
+        </audio>
+
+    <div id="screen1" class="screen active-screen">
+        <div class="typewriter">
+            <h3>USE EARPHONES 🎧</h3>
+            <h2>System initializing love for Bhumii...</h2>
+        </div>
+        <button class="btn-main" onclick="startExperience()">Unlock Heart</button>
+    </div>
+
+    <div id="screen2" class="screen">
+        <h3>Step 1: Identity Scan</h3>
+        <p>Hold the heart to verify it's really you.</p>
+        <div class="scanner-container" onmousedown="startScan()" onmouseup="stopScan()" ontouchstart="startScan()" ontouchend="stopScan()">
+            <span style="font-size: 3.5rem;">❤️</span>
+            <div id="scanLine" class="scan-line"></div>
+        </div>
+        <p id="scan-status" style="margin-top:15px; color: var(--accent-cyan);">Ready to Scan</p>
+    </div>
+
+    <div id="screen3" class="screen">
+        <h3>Step 2: Security Question</h3>
+        <p>What is your favorite person's nickname for you?</p>
+        <button class="option-btn" onclick="alert('Wrong! Guess again.')">Bhumu</button>
+        <button class="option-btn" onclick="nextScreen(3)">Chuiimuii</button>
+        <button class="option-btn" onclick="alert('Try again, sweetheart!')">Bhoomi</button>
+    </div>
+
+    <div id="screen4" class="screen">
+        <h3 id="load-msg">Decrypting Feelings...</h3>
+        <div class="progress-container"><div id="progress-bar"></div></div>
+        <p id="percent">0%</p>
+    </div>
+
+    <div id="main-content" class="screen">
+        <div class="stars" id="starField"></div>
+        <div class="container">
+            <h1>Suno Bhumii... <span class="heart">❤️</span></h1>
+            <p style="opacity:0.9; line-height:1.6; margin-bottom: 30px;">
+                Log kehte hain <code>Promises</code> are meant to be broken, par unhone shayad humare wala code nahi dekha.
+            </p>
+
+            <div class="promise-box" onclick="this.classList.toggle('active-box')">
+                <span style="font-weight:bold; color:var(--text-glow);">Wada #1: The Dependency</span>
+                <p class="promise-content">Jaise front-end ke bina back-end अधूरा hai, waise hi tumhare bina main incomplete hoon. I promise, meri life ka har major update sirf tumhare saath aayega.</p>
+            </div>
+
+            <div class="promise-box" onclick="this.classList.toggle('active-box')">
+                <span style="font-weight:bold; color:var(--text-glow);">Wada #2: No Breakpoints</span>
+                <p class="promise-content">Zindagi mein kitne bhi bugs aayein, hum saath milkar debug karenge. Main kabhi humare rishte mein <code>break</code> statement nahi lagne dunga.</p>
+            </div>
+
+            <div class="promise-box" onclick="this.classList.toggle('active-box')">
+                <span style="font-weight:bold; color:var(--text-glow);">Wada #3: Infinite Loop of Love</span>
+                <p class="promise-content">Mera pyar tumhare liye ek <code>while(true)</code> loop jaisa hai—non-stop, hamesha ke liye. Happy Promise Day, Bhumii!</p>
+            </div>
+
+            <div style="margin-top: 40px; font-size: 0.85rem; opacity: 0.7;">
+                <p>Click on the boxes above to reveal my heart.</p>
+                <p><code>console.log("Hamesha ke liye tumhara chuiimuii.");</code></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const music = document.getElementById('bgMusic');
+
+        function startExperience() {
+            music.play(); // Music starts on first user interaction
+            nextScreen(1);
+        }
+
+        function nextScreen(current) {
+            const curEl = document.getElementById(current === 0 ? '' : (current === 4 ? 'screen4' : 'screen' + current));
+            const next = current + 1;
+            const nextEl = next === 5 ? document.getElementById('main-content') : document.getElementById('screen' + next);
+
+            if(curEl) {
+                curEl.style.opacity = '0';
+                setTimeout(() => {
+                    curEl.classList.remove('active-screen');
+                    nextEl.classList.add('active-screen');
+                    if(next === 4) startLoading();
+                    if(next === 5) createStars();
+                }, 1000);
+            }
+        }
+
+        // Scanner Logic
+        let scanTimer;
+        function startScan() {
+            document.getElementById('scanLine').style.display = 'block';
+            document.getElementById('scan-status').innerText = "Verifying Soulmate...";
+            scanTimer = setTimeout(() => {
+                document.getElementById('scan-status').innerText = "Access Granted!";
+                setTimeout(() => nextScreen(2), 1000);
+            }, 3000);
+        }
+        function stopScan() {
+            clearTimeout(scanTimer);
+            document.getElementById('scanLine').style.display = 'none';
+            document.getElementById('scan-status').innerText = "Scan Interrupted! Try again.";
+        }
+
+        // Loader Logic
+        function startLoading() {
+            let p = 0;
+            const bar = document.getElementById('progress-bar');
+            const txt = document.getElementById('percent');
+            const msg = document.getElementById('load-msg');
+            const phrases = ["Compiling Love...", "Debugging Sadness...","Removing Ex values", "Loading Forever.exe..."];
+
+            const interval = setInterval(() => {
+                p += Math.random() * 0.9;
+                if(p >= 100) {
+                    p = 100;
+                    clearInterval(interval);
+                    setTimeout(() => nextScreen(4), 1000);
+                }
+                bar.style.width = p + "%";
+                txt.innerText = Math.floor(p) + "%";
+                if(p > 30) msg.innerText = phrases[0];
+                if(p > 60) msg.innerText = phrases[1];
+                if(p > 85) msg.innerText = phrases[2];
+            }, 150);
+        }
+
+        function createStars() {
+            const field = document.getElementById('starField');
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.style.position = 'absolute';
+                star.style.width = '2px'; star.style.height = '2px';
+                star.style.background = 'white';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.boxShadow = '0 0 5px white';
+                field.appendChild(star);
+            }
+        }
+    </script>
+</body>
+</html>
